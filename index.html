@@ -19,6 +19,7 @@ try {
 const {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,getIdTokenResult,setPersistence,browserLocalPersistence}=await import(base+'firebase-auth.js');
  const {getFirestore,collection,doc,onSnapshot,query,orderBy,limit,addDoc,serverTimestamp}=await import(base+'firebase-firestore.js');
  const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+ await setPersistence(auth, browserLocalPersistence);
  login.onclick=async()=>{try{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});await signInWithPopup(auth,p)}catch{msg.textContent='Connexion impossible.'}};
  document.querySelector('#logout').onclick=()=>signOut(auth);
  onAuthStateChanged(auth,async user=>{close();if(!user){msg.textContent='Connexion Google requise.';return;}try{const t=await getIdTokenResult(user);if(user.uid!==ADMIN_UID||user.email!==EMAIL||!user.emailVerified||t.signInProvider!=='google.com'){await signOut(auth);msg.textContent='Accès refusé.';return;}if(auth.currentUser!==user)return;
