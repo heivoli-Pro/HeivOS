@@ -7,5 +7,5 @@ export const firebaseConfig = {
   appId: "1:887394222203:web:b971bb3ac9a194ad7962de",
   measurementId: "G-9NERGBFDKN"
 };
-// Valeur provisoire : accès refusé jusqu'à la configuration de l'UID réel.
-export const ADMIN_UID = 'UID_A_CONFIGURER';
+// UID du compte administrateur autorisé.
+export const ADMIN_UID = 'fZPuBQ5L4yUeiGJtGvflp6yRwKT2';
