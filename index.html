@@ -16,7 +16,7 @@ try {
  if(!firebaseConfig.apiKey || !ADMIN_UID || ADMIN_UID==='REMPLACER_UID') throw Error('Configuration Firebase manquante');
  const base='https://www.gstatic.com/firebasejs/10.14.1/';
  const {initializeApp}=await import(base+'firebase-app.js');
- const {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,getIdTokenResult}=await import(base+'firebase-auth.js');
+const {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,getIdTokenResult,setPersistence,browserLocalPersistence}=await import(base+'firebase-auth.js');
  const {getFirestore,collection,doc,onSnapshot,query,orderBy,limit,addDoc,serverTimestamp}=await import(base+'firebase-firestore.js');
  const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
  login.onclick=async()=>{try{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});await signInWithPopup(auth,p)}catch{msg.textContent='Connexion impossible.'}};
